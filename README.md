@@ -19,13 +19,22 @@
 
 1. 用 VS Code 開啟專案資料夾
 2. 按下左下角的 `><` 圖示，選擇 **Reopen in Container**
-3. 等待容器建置完成，Bun 會自動安裝
+3. 等待容器建置完成，mise 會自動安裝指定版本的 Bun 和 GitHub CLI（`gh`）
+4. （選用）執行 `gh auth login` 登入 GitHub
 
-### 選項 B：自行安裝 Bun
+**個人化設定**：建立 `.devcontainer/post_create.local.sh`，容器建立時會在最後執行它。此檔案不會進入版本控制。
+
+### 選項 B：使用 mise 安裝 Bun
 
 **步驟：**
 
-1. 依照 [Bun 官方文件](https://bun.sh/docs/installation) 安裝 Bun（需 `>= 1.2`）
+1. 依照 [mise 官方文件](https://mise.jdx.dev/getting-started.html) 安裝並啟用 mise
+2. 在專案資料夾安裝 `mise.toml` 指定的 Bun 版本：
+
+   ```bash
+   mise trust
+   mise install
+   ```
 
 ## 安裝
 
@@ -47,16 +56,17 @@ Hello, TypeScript!
 
 ## 其他指令
 
-| 指令                  | 說明                                              |
-| --------------------- | ------------------------------------------------- |
-| `bun run dev`         | 以監看模式執行（檔案變更時自動重啟）                 |
-| `bun run build`       | 將 TypeScript 編譯為 JavaScript（輸出至 `dist/`）  |
-| `bun run clean`       | 刪除 `dist/` 輸出目錄                              |
-| `bun test`            | 執行測試                                           |
-| `bun run check:type`  | 執行型別檢查，不產生編譯輸出                         |
-| `bun run check:biome` | 執行 Biome 程式碼檢查                               |
-| `bun run check`       | 一次執行型別檢查、Biome 檢查及測試                   |
-| `bun run fix`         | 自動修正 Biome 問題                                 |
+| 指令                | 說明                                                   |
+| ------------------- | ------------------------------------------------------ |
+| `bun run dev`       | 以監看模式執行（檔案變更時自動重啟）                   |
+| `bun run build`     | 將程式打包為 JavaScript（輸出至 `dist/`，以 Bun 執行） |
+| `bun run clean`     | 刪除 `dist/` 輸出目錄                                  |
+| `bun test`          | 執行測試                                               |
+| `bun run typecheck` | 執行型別檢查，不產生編譯輸出                           |
+| `bun run lint`      | 執行 Biome 檢查（lint 與格式）                         |
+| `bun run check`     | 一次執行型別檢查、Biome 檢查及測試                     |
+| `bun run lint:fix`  | 自動修正 lint 與格式問題                               |
+| `bun run format`    | 只修正格式                                             |
 
 ## 專案結構
 
@@ -67,6 +77,8 @@ hello-ts/
 ├── tsconfig.json      # TypeScript 設定
 ├── biome.json         # Biome Lint 與格式化設定
 ├── bun.lock           # Bun 相依套件鎖定
+├── mise.toml          # 指定 Bun 版本
+├── mise.lock          # Bun 下載網址與校驗碼
 ├── .gitignore         # Git 忽略清單
 └── package.json       # 專案設定與相依套件
 ```

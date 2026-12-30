@@ -1,0 +1,5 @@
+min_version = "2026.11.15" # Oldest release that can read the mise.lock format
+
+[tools]
+# Keep the major.minor in sync with `@types/bun` and `engines.bun` in package.json.
+bun = "1.5.0"
