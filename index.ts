@@ -1,2 +1,7 @@
-const message: string = 'Hello, TypeScript!';
-console.log(message);
+export function greet(name: string): string {
+  return `Hello, ${name}!`;
+}
+
+if (import.meta.main) {
+  console.log(greet("TypeScript"));
+}

@@ -1,7 +1,8 @@
-import { describe, expect, it } from 'bun:test';
+import { describe, expect, it } from "bun:test";
+import { greet } from "./index";
 
-describe('hello-ts', () => {
-  it('should pass a basic sanity check', () => {
-    expect(1 + 1).toBe(2);
+describe("greet", () => {
+  it("should greet by name", () => {
+    expect(greet("TypeScript")).toBe("Hello, TypeScript!");
   });
 });
