@@ -6,7 +6,7 @@ updates:
     schedule:
       interval: monthly
     groups:
-      minor-and-patch:
+      dependencies:
         patterns:
           - "*"
         update-types:
@@ -28,3 +28,10 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    groups:
+      actions:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
