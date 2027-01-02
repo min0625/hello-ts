@@ -29,7 +29,7 @@ updates:
     schedule:
       interval: monthly
     groups:
-      minor-and-patch:
+      actions:
         patterns:
           - "*"
         update-types:
